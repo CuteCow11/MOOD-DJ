@@ -1,2 +1,6 @@
 # Secrets
 token.txt
+.env
+.cache
+.spotipy_cache
+
