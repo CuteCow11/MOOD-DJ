@@ -4,3 +4,7 @@ token.txt
 .cache
 .spotipy_cache
 
+# User Data
+mood_dj.db
+brain_data.json
+
