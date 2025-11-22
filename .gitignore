@@ -9,3 +9,4 @@ mood_dj.db
 brain_data.json
 
 # System files
+__pycache__/
