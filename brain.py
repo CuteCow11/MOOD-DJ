@@ -70,3 +70,12 @@ def train_model(song_id, time_listened, region_tag="hindi"):
             data["banned_song_ids"].append(song_id)
         data["region_scores"][region_tag] -= 3
         
+    elif time_listened < 30:
+        print(f"   -> Skipped early ({time_listened:.1f}s). Lowering score.")
+        data["region_scores"][region_tag] -= 1
+        
+    else:
+        print(f"   -> Liked ({time_listened:.1f}s). Boosting score!")
+        data["region_scores"][region_tag] += 2
+
+
