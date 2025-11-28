@@ -39,3 +39,21 @@ def save_brain(data):
     except Exception as e:
         print(f"Error saving brain: {e}")
 
+def get_best_region():
+    """Returns the user's favorite region."""
+    data = load_brain()
+
+    return data.get("current_region", "english")
+
+def is_song_banned(song_id):
+    """Checks if a song is banned."""
+    data = load_brain()
+    return song_id in data["banned_song_ids"]
+
+def train_model(song_id, time_listened, region_tag="hindi"):
+    """
+    Main learning logic.
+    """
+    data = load_brain()
+    data["total_songs_played"] += 1
+    
