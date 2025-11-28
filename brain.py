@@ -57,3 +57,16 @@ def train_model(song_id, time_listened, region_tag="hindi"):
     data = load_brain()
     data["total_songs_played"] += 1
     
+
+    if region_tag not in data["region_scores"]:
+        data["region_scores"][region_tag] = 10
+
+    print(f"\n[BRAIN] Analyzing feedback for '{region_tag.upper()}'...")
+
+
+    if time_listened < 15:
+        print(f"   -> Skipped instantly ({time_listened:.1f}s). BANNING song.")
+        if song_id not in data["banned_song_ids"]:
+            data["banned_song_ids"].append(song_id)
+        data["region_scores"][region_tag] -= 3
+        
