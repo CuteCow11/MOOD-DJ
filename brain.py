@@ -25,3 +25,17 @@ def load_brain():
         with open(DATA_FILE, 'r') as f:
             data = json.load(f)
 
+            for key in DEFAULT_DATA:
+                if key not in data:
+                    data[key] = DEFAULT_DATA[key]
+            return data
+    except:
+        return DEFAULT_DATA.copy()
+
+def save_brain(data):
+    try:
+        with open(DATA_FILE, 'w') as f:
+            json.dump(data, f, indent=4)
+    except Exception as e:
+        print(f"Error saving brain: {e}")
+
