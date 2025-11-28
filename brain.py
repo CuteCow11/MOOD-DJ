@@ -79,3 +79,20 @@ def train_model(song_id, time_listened, region_tag="hindi"):
         data["region_scores"][region_tag] += 2
 
 
+    if data["region_scores"][region_tag] < 0:
+        data["region_scores"][region_tag] = 0
+    all_scores = list(data["region_scores"].values())
+    if all(score == 0 for score in all_scores):
+        print("   [BRAIN] Scores too low. Resetting all to 10.")
+        for key in data["region_scores"]:
+            data["region_scores"][key] = 10
+
+    max_score = max(data["region_scores"].values())
+    candidates = [r for r, s in data["region_scores"].items() if s == max_score]
+    best_region = random.choice(candidates)
+    
+    data["current_region"] = best_region
+    print(f"   -> New Score for {region_tag}: {data['region_scores'][region_tag]}")
+    print(f"   -> Current Favorite: {best_region.upper()}")
+
+    save_brain(data)
