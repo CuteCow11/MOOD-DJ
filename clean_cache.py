@@ -16,3 +16,5 @@ for filename in os.listdir('.'):
         except Exception as e:
             print(f"❌ Could not delete {filename}: {e}")
 
+if found:
+    print("\nSUCCESS! Now run main.py again.")
