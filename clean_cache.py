@@ -18,3 +18,6 @@ for filename in os.listdir('.'):
 
 if found:
     print("\nSUCCESS! Now run main.py again.")
+    print("Your browser will open -> Click 'Agree' -> Copy the URL -> Paste it back here.")
+else:
+    print("\nNo cache files found. You might be good to go, or the file is hidden.")
