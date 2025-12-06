@@ -12,3 +12,7 @@ def detect_emotion(frame):
         result = detector.detect_emotions(frame)
         if result:
             top_face = result[0]
+            emotions = top_face['emotions']
+            dominant_emotion = max(emotions, key=emotions.get)
+            return dominant_emotion
+            
