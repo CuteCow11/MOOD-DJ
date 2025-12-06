@@ -16,3 +16,5 @@ def detect_emotion(frame):
             dominant_emotion = max(emotions, key=emotions.get)
             return dominant_emotion
             
+        return None
+
