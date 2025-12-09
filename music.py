@@ -58,3 +58,12 @@ def get_spotify_recommendations(sp, emotion):
     elif emotion == 'disgust':
         search_query = "heavy metal"
 
+
+    try:
+        print(f"   -> Searching: '{search_query}'...")
+        random_offset = random.randint(0, 50)
+        
+        results = sp.search(q=search_query, limit=20, offset=random_offset, type='track')
+        raw_items = results['tracks']['items']
+        
+
