@@ -18,3 +18,7 @@ def detect_emotion(frame):
             
         return None
 
+    except Exception as e:
+        print(f"⚠️ Vision Error: {e}")
+        return None
+
