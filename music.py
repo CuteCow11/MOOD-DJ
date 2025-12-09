@@ -40,3 +40,21 @@ def get_spotify_recommendations(sp, emotion):
         print(f"Brain Error: {e}. Defaulting to Hindi.")
         preferred_region = "hindi"
 
+    print(f"   [AI] Targeting Region: {preferred_region.upper()}")
+
+    search_query = ""
+    if emotion == 'happy':
+        search_query = random.choice([f"happy {preferred_region} pop", f"upbeat {preferred_region}"])
+    elif emotion == 'sad':
+        search_query = random.choice([f"sad {preferred_region} songs", f"{preferred_region} acoustic"])
+    elif emotion == 'angry':
+        search_query = random.choice([f"angry {preferred_region} rock", f"high energy {preferred_region}"])
+    elif emotion == 'neutral':
+        search_query = random.choice([f"chill {preferred_region} lofi", f"soft {preferred_region}"])
+    elif emotion == 'surprise':
+        search_query = f"trending {preferred_region} viral"
+    elif emotion == 'fear':
+        search_query = "cinematic suspense"
+    elif emotion == 'disgust':
+        search_query = "heavy metal"
+
