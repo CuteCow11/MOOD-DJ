@@ -27,3 +27,16 @@ def detect_emotion(detector, frame):
     try:
         analysis = detector.detect_emotions(frame)
         if analysis:
+            return detector.top_emotion(frame)
+    except:
+        pass
+    return None, None
+
+def get_spotify_recommendations(sp, emotion):
+
+    try:
+        preferred_region = brain.get_best_region()
+    except Exception as e:
+        print(f"Brain Error: {e}. Defaulting to Hindi.")
+        preferred_region = "hindi"
+
