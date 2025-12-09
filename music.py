@@ -10,3 +10,20 @@ def setup_spotify():
 
     scope = "user-library-read playlist-modify-public user-top-read user-read-playback-state user-modify-playback-state"
     
+    sp = spotipy.Spotify(auth_manager=SpotifyOAuth(
+        client_id=SPOTIPY_CLIENT_ID,
+        client_secret=SPOTIPY_CLIENT_SECRET,
+        redirect_uri=SPOTIPY_REDIRECT_URI,
+        scope=scope,
+        open_browser=True,
+        cache_path="token.txt"
+    ))
+    return sp
+
+def get_user_seeds(sp):
+    return []
+
+def detect_emotion(detector, frame):
+    try:
+        analysis = detector.detect_emotions(frame)
+        if analysis:
