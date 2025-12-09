@@ -22,3 +22,11 @@ def detect_emotion(frame):
         print(f"⚠️ Vision Error: {e}")
         return None
 
+def draw_results(frame, emotion):
+    """
+    Helper to draw the emotion text on the video frame.
+    """
+    if emotion:
+        cv2.putText(frame, f"Emotion: {emotion.upper()}", (30, 50), 
+                   cv2.FONT_HERSHEY_SIMPLEX, 1, (0, 255, 0), 2)
+    return frame
