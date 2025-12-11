@@ -82,3 +82,20 @@ def get_spotify_recommendations(sp, emotion):
             fallback = sp.search(q=f"top {preferred_region}", limit=10)
             return fallback['tracks']['items'], preferred_region
 
+    except Exception as e:
+        print(f"   -> Search failed: {e}")
+        return [], "english"
+
+def play_track_object(track, sp):
+    try:
+        devices = sp.devices()
+        active_device = next((d for d in devices['devices'] if d['is_active']), None)
+        if not active_device and devices['devices']:
+            active_device = devices['devices'][0]
+        
+        if active_device:
+            sp.start_playback(device_id=active_device['id'], uris=[track['uri']])
+        else:
+            print("No active Spotify device found.")
+    except Exception as e:
+        print(f"Could not play: {e}")
