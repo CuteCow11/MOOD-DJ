@@ -67,3 +67,18 @@ def get_spotify_recommendations(sp, emotion):
         raw_items = results['tracks']['items']
         
 
+        valid_items = []
+        for item in raw_items:
+            if not brain.is_song_banned(item['id']):
+                valid_items.append(item)
+            else:
+                print(f"   [AI] Filtered Banned Song: {item['name']}")
+
+        if valid_items:
+            random.shuffle(valid_items)
+            return valid_items, preferred_region
+        else:
+
+            fallback = sp.search(q=f"top {preferred_region}", limit=10)
+            return fallback['tracks']['items'], preferred_region
+
