@@ -28,3 +28,16 @@ def run_app():
         print("ERROR: No webcam.")
         return
 
+    print("Press 's' to SKIP/TRAIN. Press 'q' to QUIT.")
+
+    while True:
+        ret, frame = cap.read()
+        if not ret: break
+        frame = cv2.flip(frame, 1)
+
+
+        try:
+            emotion, score = music.detect_emotion(detector, frame) if hasattr(music, 'detect_emotion') else detector.top_emotion(frame)
+        except:
+            emotion = None
+
