@@ -88,3 +88,21 @@ def run_app():
 
                         music.brain.train_model(track['id'], duration, region_tag)
                         
+                        print("Rescanning...")
+                        break 
+                    elif key == ord('q'):
+                        cap.release()
+                        cv2.destroyAllWindows()
+                        return 
+            else:
+                print("No tracks found.")
+                time.sleep(1)
+
+        if cv2.waitKey(1) & 0xFF == ord('q'):
+            break
+
+    cap.release()
+    cv2.destroyAllWindows()
+
+if __name__ == "__main__":
+    run_app()
