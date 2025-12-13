@@ -76,3 +76,15 @@ def run_app():
                 cv2.putText(frame, "Press 's' to SKIP", (20, 220), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 255, 255), 2)
                 cv2.imshow('Mood DJ', frame)
 
+                print("--> LISTENING... (Press 's' to Skip)")
+                
+
+                while True:
+                    key = cv2.waitKey(0) & 0xFF
+                    
+                    if key == ord('s'):
+                        end_time = time.time()
+                        duration = end_time - start_time
+
+                        music.brain.train_model(track['id'], duration, region_tag)
+                        
