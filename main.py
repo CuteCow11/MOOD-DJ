@@ -59,3 +59,20 @@ def run_app():
             cv2.imshow('Mood DJ', frame)
             cv2.waitKey(1) 
 
+
+            tracks, region_tag = music.get_spotify_recommendations(sp_client, emotion)
+            
+            if tracks:
+                track = tracks[0]
+                music.play_track_object(track, sp_client)
+                
+                print(f"--> Playing: {track['name']} ({region_tag})")
+                
+                start_time = time.time()
+                
+
+                cv2.putText(frame, f"Playing: {track['name']}", (20, 150), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (255, 255, 255), 2)
+                cv2.putText(frame, f"Region: {region_tag}", (20, 180), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (200, 200, 200), 1)
+                cv2.putText(frame, "Press 's' to SKIP", (20, 220), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 255, 255), 2)
+                cv2.imshow('Mood DJ', frame)
+
