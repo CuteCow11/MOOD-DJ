@@ -41,3 +41,21 @@ def run_app():
         except:
             emotion = None
 
+        if emotion:
+            text = f"Mood: {emotion} ({score*100:.0f}%)"
+            color = (0, 255, 0)
+        else:
+            text = "Scanning..."
+            color = (0, 0, 255)
+
+        cv2.putText(frame, text, (20, 50), cv2.FONT_HERSHEY_SIMPLEX, 1, color, 2)
+        cv2.imshow('Mood DJ', frame)
+
+        if emotion:
+            print(f"\n[LOCKED] User is {emotion}.")
+            
+ 
+            cv2.putText(frame, "FETCHING SONG...", (20, 100), cv2.FONT_HERSHEY_SIMPLEX, 1, (255, 255, 0), 2)
+            cv2.imshow('Mood DJ', frame)
+            cv2.waitKey(1) 
+
