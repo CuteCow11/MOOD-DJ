@@ -31,3 +31,12 @@ Here is Mood DJ in action. It detects the user is "Happy" and queues upbeat Pop 
 
 ## 🔮 The Vibe Flow
 
+This isn't just a shuffle button. It's an intelligent loop that connects your biology to Spotify's library.
+
+```mermaid
+%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#191414', 'primaryTextColor': '#1DB954', 'primaryBorderColor': '#1DB954', 'lineColor': '#1DB954', 'secondaryColor': '#191414', 'tertiaryColor': '#282828'}}}%%
+graph LR
+    subgraph INPUT
+    A[📹 Webcam Feed] -->|Captures| B(👁️ OpenCV Vision);
+    end
+    
