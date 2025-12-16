@@ -15,3 +15,9 @@ Start the app. Look at the camera. Let the music play.
 <br>
 <b>Detect. Analyze. Vibe.</b>
 
+</div>
+
+---
+
+## 📸 Demo
+
