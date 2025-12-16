@@ -7,3 +7,11 @@
 [![Spotify](https://img.shields.io/badge/Spotify-API-1DB954?style=for-the-badge&logo=spotify&logoColor=white)](https://developer.spotify.com/)
 [![AI](https://img.shields.io/badge/AI-Powered-FF6F00?style=for-the-badge&logo=openai&logoColor=white)]()
 
+<br>
+
+Start the app. Look at the camera. Let the music play.
+
+📺 ➜ 🧠 ➜ 🎵
+<br>
+<b>Detect. Analyze. Vibe.</b>
+
