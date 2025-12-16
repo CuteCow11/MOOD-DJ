@@ -40,3 +40,12 @@ graph LR
     A[📹 Webcam Feed] -->|Captures| B(👁️ OpenCV Vision);
     end
     
+    B -->|Extracts Face Data| C{🧠 The BRAIN Engine};
+    
+    subgraph DECISION CORE
+    C -- "Happy 😊" --> D[🎹 Upbeat / Pop];
+    C -- "Sad 😢" --> E[🎻 Acoustic / Lo-Fi];
+    C -- "Angry 😠" --> F[🎸 Rock / Metal];
+    C -- "Neutral 😐" --> G[🎷 Chill / Jazz];
+    end
+
