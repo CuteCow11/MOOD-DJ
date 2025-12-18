@@ -49,3 +49,13 @@ graph LR
     C -- "Neutral 😐" --> G[🎷 Chill / Jazz];
     end
 
+    D --> H[⚡ Spotipy Connect];
+    E --> H;
+    F --> H;
+    G --> H;
+    
+    subgraph OUTPUT
+    H -->|API Command| I((🔊 LIVE PLAYBACK));
+    end
+
+    style I fill:#1DB954,stroke:#FFFFFF,stroke-width:2px,color:white
